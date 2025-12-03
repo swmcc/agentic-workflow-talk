@@ -218,6 +218,76 @@
       .glow {
         text-shadow: 0 0 20px var(--primary);
       }
+
+      /* Background image slides */
+      .bg-slide {
+        color: white;
+      }
+
+      .bg-slide::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-size: cover;
+        background-position: center;
+        opacity: 0.3;
+        z-index: -1;
+      }
+
+      .bg-title::before {
+        background-image: url('https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=1920');
+      }
+
+      .bg-different::before {
+        background-image: url('https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=1920');
+      }
+
+      .bg-pilot::before {
+        background-image: url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1920');
+      }
+
+      .bg-takeaway::before {
+        background-image: url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1920');
+      }
+
+      .bg-narrative::before {
+        background-image: url('https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1920');
+      }
+
+      .bg-demo::before {
+        background-image: url('https://images.unsplash.com/photo-1629654297299-c8506221ca97?w=1920');
+      }
+
+      /* Inline images */
+      .inline-img {
+        border-radius: 12px;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        max-height: 200px;
+        margin: 1rem 0;
+      }
+
+      .img-float-right {
+        float: right;
+        margin-left: 2rem;
+        max-width: 300px;
+      }
+
+      .img-circle {
+        border-radius: 50%;
+        border: 4px solid var(--primary);
+      }
+
+      /* Overlay for better text readability on bg slides */
+      .bg-slide h2 {
+        text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+      }
+
+      .bg-slide p, .bg-slide li {
+        text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+      }
     </style>
   </head>
 
@@ -226,10 +296,11 @@
       <div class="slides">
 
         <!-- TITLE -->
-        <section class="title-slide" data-transition="zoom">
+        <section class="title-slide bg-slide bg-title" data-transition="zoom">
           <h1>🚀 Agentic Coding</h1>
           <h3 class="accent">Developer-Led, AI-Accelerated</h3>
           <p>Modern workflows for 2025</p>
+          <p class="small" style="margin-top: 2rem;">Stephen McCullough</p>
         </section>
 
         <!-- WHO I AM -->
@@ -312,7 +383,7 @@
         </section>
 
         <!-- THIS ONE IS DIFFERENT -->
-        <section data-transition="zoom">
+        <section class="bg-slide bg-different" data-transition="zoom">
           <h2>⚠️ This One Feels Different</h2>
           <p class="fragment">I've seen a lot of shifts in 26 years.</p>
           <p class="fragment"><strong class="highlight">This is the biggest.</strong></p>
@@ -323,7 +394,7 @@
         </section>
 
         <!-- LOST THE NARRATIVE -->
-        <section data-transition="slide">
+        <section class="bg-slide bg-narrative" data-transition="slide">
           <h2>😬 We've Lost the Narrative</h2>
           <p class="fragment">The hype cycle has taken over.</p>
           <p class="fragment">"AI will replace developers" 📰</p>
@@ -378,7 +449,7 @@
         </section>
 
         <!-- AGENTIC CODING INTRO -->
-        <section data-transition="concave">
+        <section class="bg-slide bg-pilot" data-transition="concave">
           <h2>🎯 Agentic Coding</h2>
           <p class="fragment">This is where the workflow is <em>right now</em>.</p>
           <p class="fragment small">2024-2025 adoption has been explosive. This has changed everything.</p>
@@ -421,6 +492,7 @@ def extract_active_users(users: list[dict]) -> list[ActiveUser]:
         <!-- TOOLBELT -->
         <section data-transition="zoom">
           <h2>🧰 The Toolbelt</h2>
+          <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=400" alt="Tools" class="inline-img img-float-right fragment" style="max-width: 250px; opacity: 0.8;">
           <p class="fragment">Not one tool. <span class="accent">A system.</span></p>
           <div class="two-col fragment">
             <div>
@@ -594,7 +666,7 @@ Write a conventional commit message following these rules:
         </section>
 
         <!-- LIVE DEMO -->
-        <section data-transition="zoom">
+        <section class="bg-slide bg-demo" data-transition="zoom">
           <h2>🎬 Live Demo</h2>
           <p class="fragment">Let's see it in action:</p>
           <ul>
@@ -646,7 +718,7 @@ Write a conventional commit message following these rules:
         </section>
 
         <!-- CLOSING -->
-        <section data-transition="zoom">
+        <section class="bg-slide bg-takeaway" data-transition="zoom">
           <h2>🎤 The Takeaway</h2>
           <blockquote class="fragment">
             "The tools will change. The methodology won't."
