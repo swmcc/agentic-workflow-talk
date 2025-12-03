@@ -2,23 +2,36 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Lunch & Learn</title>
+    <title>Agentic Coding | Lunch & Learn</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- Reveal.js CDN -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.0.4/reveal.min.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.0.4/theme/black.min.css" id="theme" />
+    <!-- Highlight.js for code -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css" />
 
     <style>
       :root {
         --primary: #4c9aff;
         --accent: #ffe14c;
+        --danger: #ff6b6b;
+        --success: #51cf66;
+      }
+
+      .reveal {
+        font-size: 32px;
       }
 
       .reveal h1,
       .reveal h2,
       .reveal h3 {
         font-weight: 600;
+        text-transform: none;
+      }
+
+      .reveal h1 {
+        font-size: 2.5em;
       }
 
       .title-slide {
@@ -29,10 +42,130 @@
         color: var(--primary);
       }
 
+      .highlight {
+        color: var(--accent);
+      }
+
+      .danger {
+        color: var(--danger);
+      }
+
+      .success {
+        color: var(--success);
+      }
+
       .two-col {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 2rem;
+        text-align: left;
+      }
+
+      .code-compare {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        font-size: 0.7em;
+      }
+
+      .code-compare pre {
+        margin: 0;
+        height: 100%;
+      }
+
+      .code-label {
+        font-size: 0.8em;
+        margin-bottom: 0.5rem;
+        font-weight: bold;
+      }
+
+      .timeline {
+        text-align: left;
+        font-size: 0.9em;
+      }
+
+      .timeline-item {
+        display: flex;
+        align-items: center;
+        margin: 0.8rem 0;
+      }
+
+      .timeline-year {
+        color: var(--primary);
+        font-weight: bold;
+        min-width: 100px;
+      }
+
+      .small {
+        font-size: 0.7em;
+        opacity: 0.8;
+      }
+
+      .reveal pre {
+        width: 100%;
+        font-size: 0.55em;
+      }
+
+      .reveal pre code {
+        padding: 1em;
+        border-radius: 8px;
+        max-height: 500px;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 0.2em 0.6em;
+        border-radius: 4px;
+        font-size: 0.7em;
+        margin: 0.2em;
+      }
+
+      .badge-blue {
+        background: var(--primary);
+        color: white;
+      }
+
+      .badge-yellow {
+        background: var(--accent);
+        color: black;
+      }
+
+      .repo-card {
+        background: rgba(255,255,255,0.1);
+        border-radius: 12px;
+        padding: 1.5rem;
+        text-align: left;
+      }
+
+      .repo-card h3 {
+        margin-top: 0;
+        color: var(--accent);
+      }
+
+      blockquote {
+        border-left: 4px solid var(--primary);
+        padding-left: 1rem;
+        font-style: italic;
+        text-align: left;
+      }
+
+      .agent-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+        font-size: 0.85em;
+      }
+
+      .agent-card {
+        background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 8px;
+        padding: 1rem;
+        text-align: left;
+      }
+
+      .agent-card code {
+        color: var(--accent);
       }
     </style>
   </head>
@@ -40,167 +173,318 @@
   <body>
     <div class="reveal">
       <div class="slides">
+
+        <!-- TITLE -->
         <section class="title-slide" data-transition="zoom">
-          <h1>🚀 Agentic Coding</h1>
+          <h1>Agentic Coding</h1>
           <h3 class="accent">Developer-Led, AI-Accelerated</h3>
           <p>Modern workflows for 2025</p>
         </section>
 
+        <!-- WHO I AM -->
         <section data-transition="fade">
-          <h2>👋 Who I Am</h2>
+          <h2>Who I Am</h2>
           <ul>
-            <li class="fragment">20+ years building software</li>
+            <li class="fragment"><strong>26 years</strong> building software</li>
+            <li class="fragment">Older than Jai and Edmond <span class="small">(combined? maybe not)</span></li>
             <li class="fragment">Backends, APIs, cloud architecture</li>
-            <li class="fragment">Python • Ruby • Elixir</li>
-            <li class="fragment">Focus on clean, maintainable systems</li>
+            <li class="fragment">Python, Ruby, Elixir</li>
+            <li class="fragment">Obsessed with <span class="accent">how we work</span>, not just what we build</li>
           </ul>
         </section>
 
+        <!-- SHIFTS I'VE SEEN -->
         <section data-transition="convex">
-          <h2>🌍 Why This Talk</h2>
-          <p class="fragment">The shift in 2024–2025:</p>
-          <ul>
-            <li class="fragment">We’ve moved beyond autocomplete</li>
-            <li class="fragment">AI tools now perform reasoning, not guessing</li>
-            <li class="fragment">Senior dev workflows are changing</li>
-            <li class="fragment">But only if we use them intentionally</li>
-          </ul>
+          <h2>Shifts I've Seen</h2>
+          <div class="timeline">
+            <div class="timeline-item fragment">
+              <span class="timeline-year">Late 90s</span>
+              <span>No version control. Copy folder. Pray.</span>
+            </div>
+            <div class="timeline-item fragment">
+              <span class="timeline-year">2000s</span>
+              <span>CVS → SVN → Git → GitHub</span>
+            </div>
+            <div class="timeline-item fragment">
+              <span class="timeline-year">2000s</span>
+              <span>Waterfall → XP → Agile → "Agile"</span>
+            </div>
+            <div class="timeline-item fragment">
+              <span class="timeline-year">2010s</span>
+              <span>On-prem → Cloud → Serverless</span>
+            </div>
+            <div class="timeline-item fragment">
+              <span class="timeline-year highlight">Now</span>
+              <span class="highlight">AI-assisted development</span>
+            </div>
+          </div>
+          <p class="fragment small">Every shift had winners and losers. The difference? <strong>Intentionality.</strong></p>
         </section>
 
-        <section data-transition="concave">
-          <h2>❌ Myth: "AI Codes For You"</h2>
-          <p class="fragment">AI accelerates — <strong>you still architect, design, direct</strong>.</p>
-          <p class="fragment">Agentic coding keeps the engineer in control.</p>
-        </section>
-
+        <!-- THE CURRENT MOMENT -->
         <section data-transition="slide">
-          <h2>🎨 Vibe Coding</h2>
-          <p class="fragment">Where things go wrong:</p>
+          <h2>The 2024–2025 Shift</h2>
           <ul>
-            <li class="fragment">Loose prompts</li>
-            <li class="fragment">Letting the AI "guess"</li>
-            <li class="fragment">Accepting first drafts</li>
-            <li class="fragment">Inconsistent architecture</li>
-            <li class="fragment">Unmaintainable code</li>
+            <li class="fragment">We've moved <strong>beyond autocomplete</strong></li>
+            <li class="fragment">AI tools now <span class="accent">reason</span>, not just guess</li>
+            <li class="fragment">Context windows: 1M+ tokens</li>
+            <li class="fragment">Agents can execute multi-step tasks</li>
           </ul>
-          <p class="fragment accent"><strong>Not how you build real software.</strong></p>
+          <p class="fragment">This changes how senior devs work.</p>
+          <p class="fragment highlight">But only if we use it intentionally.</p>
         </section>
 
+        <!-- MYTH -->
         <section data-transition="concave">
-          <h2>⚡ Agentic Coding</h2>
-          <ul>
-            <li class="fragment">You drive the process</li>
-            <li class="fragment">Clear breakdown of tasks</li>
-            <li class="fragment">Structured prompt–response loops</li>
-            <li class="fragment">Tight constraint-driven guidance</li>
-            <li class="fragment">Code reflects your intent</li>
-          </ul>
-          <p class="fragment accent">This is modern engineering.</p>
+          <h2>Myth: "AI Codes For You"</h2>
+          <p class="fragment">AI <span class="accent">accelerates</span> — you still architect, design, direct.</p>
+          <p class="fragment">The question isn't <em>if</em> you'll use AI.</p>
+          <p class="fragment">It's <em>how</em>.</p>
         </section>
 
-        <section data-transition="zoom">
-          <h2>🧰 Toolbelt</h2>
-          <ul>
-            <li class="fragment"><strong>Claude Code</strong> – reasoning, architecture, refactoring</li>
-            <li class="fragment"><strong>Gemini CLI</strong> – execution, edits, automation</li>
-            <li class="fragment">Used together → massive acceleration</li>
-          </ul>
-        </section>
-
+        <!-- VIBE CODING -->
         <section data-transition="slide">
-          <h2>🗺 The Workflow</h2>
-          <ol>
-            <li class="fragment">Define intention</li>
-            <li class="fragment">Set constraints</li>
-            <li class="fragment">Claude Code → model + structure</li>
-            <li class="fragment">Gemini CLI → apply + refactor + run</li>
-            <li class="fragment">Human review loop</li>
-          </ol>
-        </section>
-
-        <section data-transition="zoom">
-          <h2>🛠 Live Demo</h2>
-          <p class="fragment">Showing the actual workflow:</p>
+          <h2>Vibe Coding</h2>
+          <p class="fragment">It has its place — prototypes, exploration, learning.</p>
+          <p class="fragment">But in production?</p>
           <ul>
-            <li class="fragment">Architect with Claude</li>
-            <li class="fragment">Build + iterate with Gemini</li>
-            <li class="fragment">Demonstrate the agentic loop</li>
+            <li class="fragment">Loose prompts → unpredictable output</li>
+            <li class="fragment">Accepting first drafts → accumulating debt</li>
+            <li class="fragment">No constraints → inconsistent architecture</li>
           </ul>
         </section>
 
+        <!-- VIBE CODE EXAMPLE -->
         <section data-transition="fade">
-          <h2>⚖ Responsibilities</h2>
+          <h2>Vibe Coded</h2>
+          <p class="small">Prompt: <em>"write me a function to process user data"</em></p>
+          <pre><code class="language-python">def process(data):
+    result = []
+    for d in data:
+        if d['active'] == True:
+            result.append({'name': d['name'], 'email': d['email']})
+    return result</code></pre>
+          <ul class="small fragment">
+            <li class="danger">No types</li>
+            <li class="danger">Magic strings</li>
+            <li class="danger">Truthy comparison anti-pattern</li>
+            <li class="danger">Unclear intent — what even is "process"?</li>
+          </ul>
+        </section>
+
+        <!-- AGENTIC CODING INTRO -->
+        <section data-transition="concave">
+          <h2>Agentic Coding</h2>
+          <p class="fragment">You <span class="accent">drive</span> the process.</p>
+          <ul>
+            <li class="fragment">Clear breakdown of tasks</li>
+            <li class="fragment">Structured prompts with constraints</li>
+            <li class="fragment">Iterative refinement loops</li>
+            <li class="fragment">Human review at every step</li>
+          </ul>
+          <p class="fragment highlight">The AI is powerful. You're the pilot.</p>
+        </section>
+
+        <!-- AGENTIC CODE EXAMPLE -->
+        <section data-transition="fade">
+          <h2>Agentic Output</h2>
+          <p class="small">Prompt: <em>"Extract active users into typed dataclass, handle missing keys, use comprehension"</em></p>
+          <pre><code class="language-python">from dataclasses import dataclass
+
+
+@dataclass
+class ActiveUser:
+    name: str
+    email: str
+
+
+def extract_active_users(users: list[dict]) -> list[ActiveUser]:
+    """Filter and transform active users into typed objects."""
+    return [
+        ActiveUser(name=u["name"], email=u["email"])
+        for u in users
+        if u.get("is_active")
+    ]</code></pre>
+          <ul class="small fragment">
+            <li class="success">Typed, intentional, testable</li>
+            <li class="success">Same AI, different output — because of <strong>constraints</strong></li>
+          </ul>
+        </section>
+
+        <!-- TOOLBELT -->
+        <section data-transition="zoom">
+          <h2>The Toolbelt</h2>
+          <p class="fragment">Not one tool. <span class="accent">A system.</span></p>
+          <div class="two-col fragment">
+            <div>
+              <h3>Gemini CLI</h3>
+              <ul>
+                <li>2.5 Pro, 1M context</li>
+                <li>Terminal-native</li>
+                <li>Free tier: 1K req/day</li>
+                <li>MCP server support</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Custom Agents</h3>
+              <ul>
+                <li>Commit messages</li>
+                <li>MR/PR creation</li>
+                <li>Code review</li>
+                <li>Refactoring tasks</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- CUSTOM AGENTS DETAIL -->
+        <section data-transition="slide">
+          <h2>Agents in Practice</h2>
+          <p class="small">Custom commands in <code>.gemini/commands/</code></p>
+          <div class="agent-grid">
+            <div class="agent-card fragment">
+              <code>/git:commit</code>
+              <p class="small">Conventional commits, consistent messages, no more "fix stuff"</p>
+            </div>
+            <div class="agent-card fragment">
+              <code>/mr:create</code>
+              <p class="small">Writes description, links issues, suggests reviewers</p>
+            </div>
+            <div class="agent-card fragment">
+              <code>/review:code</code>
+              <p class="small">Pre-human review pass, catches obvious issues</p>
+            </div>
+            <div class="agent-card fragment">
+              <code>/refactor:extract</code>
+              <p class="small">Handles tedious transformations with constraints</p>
+            </div>
+          </div>
+          <p class="fragment small">Your agents. Your rules. Your guardrails.</p>
+        </section>
+
+        <!-- THE WORKFLOW -->
+        <section data-transition="slide">
+          <h2>The Workflow</h2>
+          <ol>
+            <li class="fragment"><strong>Intent</strong> — What are you actually trying to do?</li>
+            <li class="fragment"><strong>Constraints</strong> — Types, patterns, boundaries</li>
+            <li class="fragment"><strong>Generate</strong> — Let the AI produce</li>
+            <li class="fragment"><strong>Review</strong> — You validate, refine, iterate</li>
+            <li class="fragment"><strong>Commit</strong> — Agent handles the ceremony</li>
+          </ol>
+          <p class="fragment accent">Rinse. Repeat. Ship.</p>
+        </section>
+
+        <!-- ASIDE: PAMOJA INTRO -->
+        <section data-transition="convex">
+          <h2>A Personal Aside</h2>
+          <p class="fragment">I'm so into this methodology...</p>
+          <p class="fragment">I'm building tooling for it. On my own time.</p>
+          <p class="fragment highlight">Because I think it matters.</p>
+        </section>
+
+        <!-- ASIDE: PAMOJA DETAILS -->
+        <section data-transition="fade">
+          <h2>Pamoja</h2>
+          <p class="small"><em>"Together" in Swahili</em></p>
+          <div class="repo-card">
+            <h3>github.com/swmcc/agentic.nvim</h3>
+            <ul>
+              <li>Multi-agent Neovim plugin</li>
+              <li>Switch between Claude & Gemini seamlessly</li>
+              <li>Same workflow, different engines</li>
+              <li>No vendor lock-in</li>
+            </ul>
+          </div>
+          <p class="fragment small">Methodology over tools. The principle in code.</p>
+        </section>
+
+        <!-- LIVE DEMO -->
+        <section data-transition="zoom">
+          <h2>Live Demo</h2>
+          <p class="fragment">Let's see it in action:</p>
+          <ul>
+            <li class="fragment">Real task, real constraints</li>
+            <li class="fragment">Gemini CLI in the terminal</li>
+            <li class="fragment">Custom agents doing their thing</li>
+            <li class="fragment">The agentic loop, end to end</li>
+          </ul>
+        </section>
+
+        <!-- RESPONSIBILITIES -->
+        <section data-transition="fade">
+          <h2>Division of Labour</h2>
           <div class="two-col">
             <div>
-              <h3>🤖 AI excels at:</h3>
+              <h3>AI Excels At</h3>
               <ul>
-                <li class="fragment">Repetition</li>
-                <li class="fragment">Scaffolding</li>
-                <li class="fragment">Tests</li>
-                <li class="fragment">Refactors</li>
+                <li class="fragment">Boilerplate & scaffolding</li>
+                <li class="fragment">Repetitive transformations</li>
+                <li class="fragment">Test generation</li>
+                <li class="fragment">Documentation</li>
+                <li class="fragment">Pattern application</li>
               </ul>
             </div>
             <div>
-              <h3>🧑‍💻 You own:</h3>
+              <h3>You Own</h3>
               <ul>
-                <li class="fragment">Architecture</li>
-                <li class="fragment">Correctness</li>
-                <li class="fragment">Guardrails</li>
+                <li class="fragment">Architecture decisions</li>
+                <li class="fragment">Business logic correctness</li>
+                <li class="fragment">Security considerations</li>
+                <li class="fragment">The guardrails themselves</li>
+                <li class="fragment">Knowing when AI is wrong</li>
               </ul>
             </div>
           </div>
         </section>
 
-        <section data-transition="zoom">
-          <h2>🙋 Q&A</h2>
-          <p class="accent fragment">Thanks for attending!</p>
-        </section>
-      </div>
-            <div>
-              <h3>You own:</h3>
-              <ul><li>Architecture</li><li>Correctness</li><li>Guardrails</li></ul>
-            </div>
-          </div>
-        </section>
-
-        <section>
-          <h2>Q&A</h2>
-          <p class="accent">Thanks for attending</p>
-        </section>
-      </div>
-            <div>
-              <h3>Concept B</h3>
-              <p>Short explanatory text here.</p>
-            </div>
-          </div>
-        </section>
-
-        <!-- SECTION 3 -->
-        <section>
-          <h2>Examples</h2>
-          <pre><code>
-# Example Code Snippet
-print("Hello Lunch & Learn!")
-          </code></pre>
+        <!-- GET STARTED -->
+        <section data-transition="slide">
+          <h2>Get Started This Week</h2>
+          <ol>
+            <li class="fragment"><strong>Install Gemini CLI</strong> — <code>npm install -g @anthropic-ai/gemini-cli</code></li>
+            <li class="fragment"><strong>Try one constrained prompt</strong> — Types, patterns, boundaries</li>
+            <li class="fragment"><strong>Create one custom command</strong> — Start with commits</li>
+            <li class="fragment"><strong>Review the output critically</strong> — Don't accept first drafts</li>
+          </ol>
+          <p class="fragment accent">Small steps. Intentional adoption.</p>
         </section>
 
         <!-- CLOSING -->
-        <section>
-          <h2>Questions?</h2>
-          <p class="accent">Thanks for attending</p>
+        <section data-transition="zoom">
+          <h2>The Takeaway</h2>
+          <blockquote class="fragment">
+            "The tools will change. The methodology won't."
+          </blockquote>
+          <p class="fragment">Vibe coding has its place.</p>
+          <p class="fragment">But if you want to build <span class="accent">real software</span>...</p>
+          <p class="fragment highlight">Be the pilot, not the passenger.</p>
         </section>
+
+        <!-- Q&A -->
+        <section data-transition="fade">
+          <h2>Q&A</h2>
+          <p class="accent">Let's discuss.</p>
+          <p class="small fragment">Stephen McCullough</p>
+          <p class="small fragment">github.com/swmcc</p>
+        </section>
+
       </div>
     </div>
 
     <!-- Reveal.js -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.0.4/reveal.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.0.4/plugin/highlight/highlight.min.js"></script>
     <script>
       Reveal.initialize({
         hash: true,
         slideNumber: true,
-        transition: "fade",
+        transition: "slide",
+        plugins: [RevealHighlight],
+        highlight: {
+          highlightOnLoad: true
+        }
       });
     </script>
   </body>
 </html>
-
